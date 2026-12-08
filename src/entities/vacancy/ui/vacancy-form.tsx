@@ -55,7 +55,6 @@ export const VacancyForm = ({
     ...register(name),
   });
 
-  // The server re-validates the same schema, so the raw (string) form values are sent.
   const submit = handleSubmit(async () => {
     setFormError(null);
     const result = await onSubmit(getValues());

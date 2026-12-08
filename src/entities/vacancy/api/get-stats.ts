@@ -8,8 +8,6 @@ const STATS_REVALIDATE_SECONDS = 3600;
 
 const statsTag = (userId: string) => `stats:${userId}`;
 
-// The page reads the session, so it is dynamic and `revalidate` on the page would do nothing.
-// Instead the calculation is cached per user for an hour and dropped on demand.
 export const getVacancyStats = (userId: string) =>
   unstable_cache(() => loadVacancyStats(userId), ['vacancy-stats', userId], {
     revalidate: STATS_REVALIDATE_SECONDS,

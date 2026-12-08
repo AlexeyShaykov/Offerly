@@ -15,7 +15,6 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   adapter: PrismaAdapter(db),
   session: { strategy: 'jwt' },
   events: {
-    // Fires once, when the adapter creates the user on their first sign-in.
     createUser: async ({ user }) => {
       if (user.id) await seedDemoDataForNewUser(user.id);
     },

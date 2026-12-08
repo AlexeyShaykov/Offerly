@@ -6,7 +6,6 @@ import { db } from '@/shared/lib/db';
 
 import type { VacancyFormValues } from '../model/schema';
 
-// Finds the user's company by name (case-insensitive) or creates it.
 const resolveCompanyId = async (
   tx: Prisma.TransactionClient,
   userId: string,
@@ -24,7 +23,6 @@ const resolveCompanyId = async (
   return created.id;
 };
 
-// Optional values map to null explicitly: undefined would mean "leave unchanged" in Prisma.
 const toFieldData = (values: VacancyFormValues) => ({
   title: values.title,
   url: values.url ?? null,

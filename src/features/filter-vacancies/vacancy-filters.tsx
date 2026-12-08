@@ -9,10 +9,8 @@ import {
 const selectClass =
   'w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900';
 
-// A plain GET form: filters live in the URL and work without client JS.
 export const VacancyFilters = ({ filters }: { filters: VacancyFiltersValue }) => (
   <form
-    // Uncontrolled selects keep their DOM state across navigations; the key remounts the form when filters change (e.g. Reset).
     key={`${filters.status ?? ''}|${filters.format ?? ''}`}
     method="get"
     action="/vacancies"

@@ -26,7 +26,6 @@ const optionalUrl = z
   .refine((value) => value === '' || isHttpUrl(value), 'Enter a valid http(s) link')
   .transform((value) => value || undefined);
 
-// The form keeps salary as text; empty means "not set", otherwise a whole number.
 const optionalSalary = z
   .string()
   .trim()
@@ -57,7 +56,6 @@ export const vacancyFormSchema = z
     { path: ['salaryTo'], error: 'Must not be less than the lower bound' },
   );
 
-// Input is what the form holds (strings); output is what the server stores.
 export type VacancyFormInput = z.input<typeof vacancyFormSchema>;
 export type VacancyFormValues = z.output<typeof vacancyFormSchema>;
 

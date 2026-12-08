@@ -10,7 +10,6 @@ type FormFieldProps = {
   children: ReactNode;
 };
 
-// The input inside should set aria-describedby={`${id}-error`} and aria-invalid when there is an error.
 export const FormField = ({ id, label, error, children }: FormFieldProps) => (
   <div className="flex flex-col gap-1">
     <label htmlFor={id} className="text-sm font-medium">

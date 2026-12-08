@@ -5,8 +5,6 @@ import { z } from 'zod';
 
 import { db } from '@/shared/lib/db';
 
-// Test-only sign-in for Playwright, where GitHub OAuth cannot be used.
-// It exists only when E2E_TEST_MODE is set AND the app is not a production build.
 export const isE2eAuthEnabled = () =>
   process.env.E2E_TEST_MODE === 'true' && process.env.NODE_ENV !== 'production';
 

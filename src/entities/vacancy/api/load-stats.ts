@@ -9,7 +9,6 @@ import {
   type VacancyStats,
 } from '../model/stats';
 
-// Uncached calculation; see get-stats.ts for the cached entry point.
 export const loadVacancyStats = async (userId: string, now = new Date()): Promise<VacancyStats> => {
   const [total, rejected, reached, applied] = await Promise.all([
     db.vacancy.count({ where: { userId } }),

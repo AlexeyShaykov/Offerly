@@ -3,8 +3,6 @@ import { z } from 'zod';
 
 import { vacancyFormSchema, type VacancyFormInput } from './schema';
 
-// JSON clients send numbers and null; the form schema works with strings.
-// This thin adapter normalizes the JSON and hands it to the very same rules.
 const apiBodySchema = z.object({
   title: z.string(),
   companyName: z.string().nullish(),

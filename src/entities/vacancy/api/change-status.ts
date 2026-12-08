@@ -10,8 +10,6 @@ export type ChangeStatusResult =
 
 type TransitionRule = (from: VacancyStatus, to: VacancyStatus) => boolean;
 
-// The status update and its StatusChange record are written in one transaction.
-// Transition rules belong to the change-status feature, so they are injected by the caller.
 export const changeVacancyStatus = (
   userId: string,
   id: string,
@@ -28,7 +26,6 @@ export const changeVacancyStatus = (
 
     const changedAt = new Date();
 
-    // The status in `where` guards against a concurrent change between the read and the write.
     const { count } = await tx.vacancy.updateMany({
       where: { id, userId, status: current.status },
       data: {

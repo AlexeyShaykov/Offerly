@@ -3,7 +3,6 @@ import { z } from 'zod';
 
 export const VACANCIES_PAGE_SIZE = 10;
 
-// Invalid values in the URL fall back to defaults instead of breaking the page.
 const vacancyFiltersSchema = z.object({
   status: z.enum(VacancyStatus).optional().catch(undefined),
   format: z.enum(WorkFormat).optional().catch(undefined),

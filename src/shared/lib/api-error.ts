@@ -9,7 +9,6 @@ export type ApiErrorCode =
 
 type ApiErrorDetails = { fieldErrors?: Partial<Record<string, string[]>> };
 
-// Single error shape for every route handler: { error: { code, message, details? } }.
 export const apiError = (
   status: number,
   code: ApiErrorCode,

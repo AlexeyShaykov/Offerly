@@ -12,7 +12,7 @@ export const WeeklyChart = ({ weeks }: { weeks: WeekBucket[] }) => {
   const max = Math.max(1, ...weeks.map((week) => week.count));
 
   return (
-    <figure className="flex flex-col gap-2">
+    <div className="flex flex-col gap-2">
       <div className="flex h-40 items-end gap-1" aria-hidden="true">
         {weeks.map((week, index) => (
           <div
@@ -49,6 +49,6 @@ export const WeeklyChart = ({ weeks }: { weeks: WeekBucket[] }) => {
           ))}
         </tbody>
       </table>
-    </figure>
+    </div>
   );
 };

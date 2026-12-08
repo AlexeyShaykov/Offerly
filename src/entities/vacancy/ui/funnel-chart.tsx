@@ -1,7 +1,6 @@
 import { STATUS_LABELS } from '../model/labels';
 import type { FunnelStep } from '../model/stats';
 
-// Pure markup: bar width is relative to the first step; numbers are always printed next to bars.
 export const FunnelChart = ({ steps }: { steps: FunnelStep[] }) => {
   const max = Math.max(1, ...steps.map((step) => step.count));
 

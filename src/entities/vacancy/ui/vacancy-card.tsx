@@ -10,7 +10,7 @@ export const VacancyCard = ({ vacancy }: { vacancy: VacancyListItem }) => {
   const salary = formatSalary(vacancy.salaryFrom, vacancy.salaryTo);
 
   return (
-    <article className="relative rounded-lg border border-slate-200 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-900 hover:border-slate-400">
+    <div className="relative rounded-lg border border-slate-200 p-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-slate-900 hover:border-slate-400">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <h2 className="font-semibold">
@@ -31,6 +31,6 @@ export const VacancyCard = ({ vacancy }: { vacancy: VacancyListItem }) => {
           .join(' · ')}
       </p>
       <p className="mt-1 text-xs text-slate-500">Saved {formatDate(vacancy.createdAt)}</p>
-    </article>
+    </div>
   );
 };

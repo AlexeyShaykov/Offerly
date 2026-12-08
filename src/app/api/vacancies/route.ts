@@ -7,8 +7,6 @@ import { createVacancy, getVacancyById, revalidateVacancyStats } from '@/entitie
 import { apiError } from '@/shared/lib/api-error';
 import { getSessionUserId } from '@/shared/lib/auth/get-session-user-id';
 
-// Authentication is a session cookie (Auth.js). Requiring a JSON content type also blocks
-// cross-site form posts: a browser cannot send it without a CORS preflight, which we never allow.
 export const POST = async (request: Request) => {
   const userId = await getSessionUserId();
   if (!userId) return apiError(401, 'UNAUTHORIZED', 'Authentication required.');

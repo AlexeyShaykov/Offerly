@@ -35,7 +35,6 @@ export const useVacancyStatus = (vacancyId: string, initialStatus: VacancyStatus
       if (context?.previous) queryClient.setQueryData(queryKey, context.previous);
     },
     onSuccess: (data) => queryClient.setQueryData(queryKey, data.status),
-    // Re-render server components so the status history shows the new record.
     onSettled: () => router.refresh(),
   });
 

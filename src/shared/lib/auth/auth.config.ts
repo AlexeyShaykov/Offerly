@@ -1,7 +1,6 @@
 import type { NextAuthConfig } from 'next-auth';
 import GitHub from 'next-auth/providers/github';
 
-// Edge-safe config: no Prisma and no Node-only imports, it is also used by middleware.
 const PROTECTED_PREFIXES = ['/vacancies', '/stats'];
 
 const isProtectedPath = (pathname: string) =>

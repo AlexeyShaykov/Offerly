@@ -4,13 +4,13 @@ import type { VacancyDetails } from '../model/types';
 
 const Row = ({ label, children }: { label: string; children: React.ReactNode }) => (
   <div className="flex flex-col sm:flex-row sm:gap-4">
-    <dt className="w-36 shrink-0 text-sm text-slate-500">{label}</dt>
-    <dd>{children}</dd>
+    <div className="w-36 shrink-0 text-sm text-slate-500">{label}</div>
+    <div>{children}</div>
   </div>
 );
 
 export const VacancyInfo = ({ vacancy }: { vacancy: VacancyDetails }) => (
-  <dl className="flex flex-col gap-3">
+  <div className="flex flex-col gap-3">
     <Row label="Work format">{WORK_FORMAT_LABELS[vacancy.workFormat]}</Row>
     <Row label="Source">{SOURCE_LABELS[vacancy.source]}</Row>
     <Row label="Salary">{formatSalary(vacancy.salaryFrom, vacancy.salaryTo) ?? '—'}</Row>
@@ -29,5 +29,5 @@ export const VacancyInfo = ({ vacancy }: { vacancy: VacancyDetails }) => (
         '—'
       )}
     </Row>
-  </dl>
+  </div>
 );

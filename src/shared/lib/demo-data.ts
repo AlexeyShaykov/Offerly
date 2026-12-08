@@ -2,8 +2,6 @@ import 'server-only';
 
 import { VacancyStatus, type Prisma, type VacancySource, type WorkFormat } from '@prisma/client';
 
-// Demo data shown to new users (when DEMO_DATA_ON_SIGNUP=true) and used by `pnpm db:seed`.
-// It only needs Prisma types, so it is safe to live in shared and be reused by the seed script.
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -18,11 +16,8 @@ export type SeedVacancy = {
   salaryFrom?: number;
   salaryTo?: number;
   description?: string;
-  // Status path from the first one to the current one.
   path: VacancyStatus[];
-  // Days ago the vacancy was saved.
   savedDaysAgo: number;
-  // Days between consecutive status changes.
   stepDays: number;
   coverLetter?: string;
 };

@@ -4,7 +4,6 @@ export const FUNNEL_STAGES = ['SAVED', 'APPLIED', 'SCREENING', 'INTERVIEW', 'OFF
 
 export type FunnelStage = (typeof FUNNEL_STAGES)[number];
 export type FunnelStep = { status: FunnelStage; count: number; conversion: number | null };
-// weekStart is an ISO date (YYYY-MM-DD) of the week's Monday in UTC; plain data keeps it cache-safe.
 export type WeekBucket = { weekStart: string; count: number };
 export type VacancyStats = {
   total: number;
@@ -21,8 +20,6 @@ const stageRank = new Map(
   FUNNEL_STAGES.map((stage, index): [VacancyStatus, number] => [stage, index]),
 );
 
-// A stage counts as reached if the vacancy was in it or in any later stage,
-// because transitions may skip steps (APPLIED → INTERVIEW).
 export const buildFunnel = (
   total: number,
   reached: { vacancyId: string; toStatus: VacancyStatus }[],
@@ -56,7 +53,6 @@ const startOfUtcWeek = (date: Date) => {
 export const getWeeklyWindowStart = (now: Date, weeks = WEEKS_COUNT) =>
   new Date(startOfUtcWeek(now) - (weeks - 1) * WEEK_MS);
 
-// Weeks start on Monday (UTC); weeks without applications are kept with a zero count.
 export const buildWeeklyApplications = (
   appliedDates: Date[],
   now: Date,

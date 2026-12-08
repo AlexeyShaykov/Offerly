@@ -1,6 +1,5 @@
 import type { VacancyDetails } from './types';
 
-// Public shape of a vacancy for the REST API: no userId and no internal relations.
 export const toVacancyDto = (vacancy: VacancyDetails) => ({
   id: vacancy.id,
   title: vacancy.title,

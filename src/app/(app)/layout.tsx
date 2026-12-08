@@ -9,7 +9,6 @@ import { QueryProvider } from '@/shared/lib/query/query-provider';
 const AppLayout = async ({ children }: { children: ReactNode }) => {
   const session = await auth();
 
-  // Middleware already guards these routes; this is a second line of defense.
   if (!session) {
     redirect('/login');
   }

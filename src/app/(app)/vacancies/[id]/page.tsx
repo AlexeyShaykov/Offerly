@@ -17,7 +17,7 @@ const VacancyPage = async ({ params }: VacancyPageProps) => {
   if (!vacancy) notFound();
 
   return (
-    <main className="flex flex-col gap-8 py-6">
+    <div className="flex flex-col gap-8 py-6">
       <div className="flex flex-col gap-3">
         <Link
           href="/vacancies"
@@ -44,35 +44,35 @@ const VacancyPage = async ({ params }: VacancyPageProps) => {
       <VacancyInfo vacancy={vacancy} />
 
       {vacancy.description ? (
-        <section aria-labelledby="description-heading" className="flex flex-col gap-2">
+        <div aria-labelledby="description-heading" className="flex flex-col gap-2">
           <h2 id="description-heading" className="text-lg font-semibold">
             Description
           </h2>
           <p className="whitespace-pre-wrap">{vacancy.description}</p>
-        </section>
+        </div>
       ) : null}
 
-      <section aria-labelledby="history-heading" className="flex flex-col gap-3">
+      <div aria-labelledby="history-heading" className="flex flex-col gap-3">
         <h2 id="history-heading" className="text-lg font-semibold">
           Status history
         </h2>
         <StatusHistory changes={vacancy.statusChanges} />
-      </section>
+      </div>
 
       {vacancy.coverLetters.length > 0 ? (
-        <section aria-labelledby="letters-heading" className="flex flex-col gap-3">
+        <div aria-labelledby="letters-heading" className="flex flex-col gap-3">
           <h2 id="letters-heading" className="text-lg font-semibold">
             Cover letters
           </h2>
           {vacancy.coverLetters.map((letter) => (
-            <article key={letter.id} className="rounded-lg border border-slate-200 p-4">
+            <div key={letter.id} className="rounded-lg border border-slate-200 p-4">
               <p className="mb-2 text-xs text-slate-500">{formatDate(letter.createdAt)}</p>
               <p className="whitespace-pre-wrap">{letter.content}</p>
-            </article>
+            </div>
           ))}
-        </section>
+        </div>
       ) : null}
-    </main>
+    </div>
   );
 };
 

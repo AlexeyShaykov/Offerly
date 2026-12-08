@@ -16,10 +16,10 @@ const EditVacancyPage = async ({ params }: EditVacancyPageProps) => {
   if (!vacancy) notFound();
 
   return (
-    <main className="flex flex-col gap-6 py-6">
+    <div className="flex flex-col gap-6 py-6">
       <h1 className="text-2xl font-semibold">Edit vacancy</h1>
       <EditVacancyForm vacancyId={vacancy.id} defaultValues={vacancyToFormInput(vacancy)} />
-    </main>
+    </div>
   );
 };
 
