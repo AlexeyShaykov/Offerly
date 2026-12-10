@@ -44,24 +44,24 @@ const VacancyPage = async ({ params }: VacancyPageProps) => {
       <VacancyInfo vacancy={vacancy} />
 
       {vacancy.description ? (
-        <div aria-labelledby="description-heading" className="flex flex-col gap-2">
-          <h2 id="description-heading" className="text-lg font-semibold">
+        <div className="flex flex-col gap-2">
+          <h2 className="text-lg font-semibold">
             Description
           </h2>
           <p className="whitespace-pre-wrap">{vacancy.description}</p>
         </div>
       ) : null}
 
-      <div aria-labelledby="history-heading" className="flex flex-col gap-3">
-        <h2 id="history-heading" className="text-lg font-semibold">
+      <div data-testid="status-history" className="flex flex-col gap-3">
+        <h2 className="text-lg font-semibold">
           Status history
         </h2>
         <StatusHistory changes={vacancy.statusChanges} />
       </div>
 
       {vacancy.coverLetters.length > 0 ? (
-        <div aria-labelledby="letters-heading" className="flex flex-col gap-3">
-          <h2 id="letters-heading" className="text-lg font-semibold">
+        <div className="flex flex-col gap-3">
+          <h2 className="text-lg font-semibold">
             Cover letters
           </h2>
           {vacancy.coverLetters.map((letter) => (

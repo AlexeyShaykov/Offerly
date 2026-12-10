@@ -17,7 +17,7 @@ test('creates a vacancy and shows it in the list', async ({ page }) => {
   const title = uniqueTitle('Created');
   await createVacancy(page, title, 'Remote');
 
-  await expect(page.getByRole('region', { name: 'Status history' })).toContainText('Saved');
+  await expect(page.getByTestId('status-history')).toContainText('Saved');
 
   await page.goto('/vacancies');
   await expect(page.getByRole('link', { name: title })).toBeVisible();
@@ -38,7 +38,7 @@ test('changes the status and records it in the history', async ({ page }) => {
 
   // "Move to Screening" is only offered from APPLIED, so it proves the new status is in effect.
   await expect(page.getByRole('button', { name: 'Move to Screening' })).toBeEnabled();
-  await expect(page.getByRole('region', { name: 'Status history' })).toContainText('Applied');
+  await expect(page.getByTestId('status-history')).toContainText('Applied');
 
   await page.reload();
   await expect(page.getByRole('button', { name: 'Move to Screening' })).toBeVisible();

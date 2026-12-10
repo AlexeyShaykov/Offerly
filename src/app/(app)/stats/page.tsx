@@ -32,15 +32,15 @@ const StatsPage = async () => {
         </p>
       </div>
       <StatsSummary stats={stats} />
-      <div aria-labelledby="funnel-heading" className="flex flex-col gap-4">
-        <h2 id="funnel-heading" className="text-lg font-semibold">
+      <div className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold">
           Application funnel
         </h2>
         <FunnelChart steps={stats.funnel} />
         <p className="text-sm text-slate-600">Rejected: {stats.rejected}</p>
       </div>
-      <div aria-labelledby="weekly-heading" className="flex flex-col gap-4">
-        <h2 id="weekly-heading" className="text-lg font-semibold">
+      <div className="flex flex-col gap-4">
+        <h2 className="text-lg font-semibold">
           Applications per week
         </h2>
         <WeeklyChart weeks={stats.weeks} />
